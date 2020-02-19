@@ -187,11 +187,11 @@ $ ./storm attach data/storm.ipc
 ``````````````````````````````````
 $ ./storm --datadir data  --networkid 423009 --syncmode 'full' --port 30329 --fs --fsport 7325
 ``````````````````````````````````
-networkid就是链ID
-port是区块链节点运行端口。
-fsport是filestorm存储端口。
-同步节点自带存储功能，如果打开fs，就相当于打开filestorm存储。
-第一次打开fs，启动需要等待2分钟，系统将自动安装filestorm存储模块。
+* networkid就是链ID
+* port是区块链节点运行端口。
+* fsport是filestorm存储端口。
+* 同步节点自带存储功能，如果打开fs，就相当于打开filestorm存储。
+* 第一次打开fs，启动需要等待2分钟，系统将自动安装filestorm存储模块。
 
 在另一个窗口上打开节点控制面板
 ``````````````````````````````````
