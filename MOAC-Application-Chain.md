@@ -32,9 +32,11 @@ MOAC PBFT应用链还必须定期将链上信息刷新到MOAC公链上。这是�
 6. 服务器安装Linux （CentOs 或者 Ubuntu）最新版本。
 
 
-### 主链节点服务器设置
+### 主链节点服务器
 
 安装MOAC主链节点服务器，具体流程和程序下载请看[MOAC](https://github.com/MOACChain/moac-core/releases)。安装完MOAC主链节点程序vnode并开始同步后，记下vnode节点的IP地址和端口。
+
+也可以使用[Gateway](http://gateway.moac.io/)与MOAC主链连接。
 
 
 ### 应用链节点服务器
