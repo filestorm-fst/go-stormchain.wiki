@@ -79,30 +79,28 @@ $ echo 'password' > password.txt
 
 ### 初始化应用链（这一部分还在开发中，预计2020年3月完成。）
 
-在第一台出块节点上初始化应用链。这个操作会将新链注册到MOAC公链上。
+在第一台出块节点上初始化应用链。(这个操作会将新链注册到MOAC公链上。--this feature is coming soon.)
 
-给第一台出块节点上生成的MOAC地址打至少2000个MOAC。
+给第一台出块节点上生成的MOAC地址打至少500个MOAC。
 
 运行下面的指令
 ``````````````````````````````````
 $ ./storm --datadir data --vnodeaddr 192.168.0.20 --vnodeport 8545 \
+          --networkid 4452999 \
           --blockSec 5 \
-          --flushNumber 720 \
+          --flushEpoch 720 \
           --validators "0x53e5c08cb895599e7cfa5da58a783a56e9f140db", "0x14723A09ACff6D2A60DcdF7aA4AFf308FDDC160C", "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB" \
-          --exchangeRate 1000 \
-          --amount 2000
+          --totalSupply 1000 \
           init 
 ``````````````````````````````````
 参数的介绍
-* vnodeaddr - MOAC公链节点的IP地址 
-* vnodeport - MOAC公链节点的端口
+* networkid - 链ID，可以是任何整数
 * blockSec - 出块速度。也就是多少秒出一次块。MOAC联盟链采用PBFT共识，出块速度非常固定。缺省设置为7秒，但用户可以选择任何整数。
-* flushNumber - 隔多少个应用链区块需要刷新一次。刷新越多，主链对联盟链的背书越强。但是消耗的MOAC也越多。建议根据应用链上的应用需求来决定是每小时，每天，还是每月进行一次刷新。刷新一次需要0.01个MOAC。
+* flushEpoch - 隔多少个应用链区块需要刷新一次。刷新越多，主链对联盟链的背书越强。但是消耗的MOAC也越多。建议根据应用链上的应用需求来决定是每小时，每天，还是每月进行一次刷新。刷新一次需要0.01个MOAC。
 * validators - 创世验证人列表。MOAC联盟链是授权联盟链。所以要设定一组创世验证人的地址。（必须包括本节点地址。）
-* exchangeRate - 通过抵押MOAC数量 (amount)和exchangeRate可确定生成多少个应用链原生币。如果抵押2000，exchangeRate为100000，那原生币就发行20亿个。原生币会给到每个其他创世验证人每人100个做为燃料费用，剩下的都会给到本节点地址中。
-* amount - 抵押MOAC数量，建议至少 2000 个。
+* totalSupply - 原生币发行数量。
 
-输入上面的指令后会提示输入密码，也就是本节点上生成的密码。输入密码后得到提示，新链已生成，新链ID为423009。
+输入上面的指令后会提示输入密码，也就是本节点上生成的密码。输入密码后得到提示，新链已生成，并生成创世文件4452999.json。
 ``````````````````````````````````
 Your new account is locked with a password. Please enter your password to init your blockchain:
 Password:
@@ -110,10 +108,9 @@ Password:
 Congratulations! You have successfully created a new blockchain. Your blockchain id is 423009.
 ``````````````````````````````````
 
-在其他的服务器上初始化节点，就不需要再次注册，用如下操作即可
+在其他的服务器上初始化节点，就不需要再次注册，把创世文件复制过去，用如下操作即可。
 ``````````````````````````````````
-$ ./storm --datadir data --vnodeaddr 192.168.0.20 --vnodeport 8545 \
-          init 423009
+$ ./storm --datadir data init 4452999.json
 ``````````````````````````````````
 
 ### 启动应用链
