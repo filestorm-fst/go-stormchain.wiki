@@ -41,7 +41,7 @@ MOAC PBFT应用链通过定期将链上信息刷新到MOAC公链上，这是对�
 
 ### 应用链节点服务器
 
-下载运行程序 [storm](https://github.com/filestorm-fst/go-stormchain/releases) （选择正确的操作系统）
+下载运行程序 [storm](https://github.com/filestorm-fst/go-stormchain/releases) （选择正确的操作系统），如果想生成测试链，请下载 storm-linux-testnet. 
 
 将 storm 复制到需要安装的节点服务器上。在这个指南中，我们将使用三台装有 Ubuntu 操作系统的服务器。
 
