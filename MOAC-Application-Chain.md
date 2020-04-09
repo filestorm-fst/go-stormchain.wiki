@@ -99,15 +99,47 @@ $ ./storm --datadir data \
 * totalSupply - 原生币发行数量。
 * nodeIp - 墨客主网节点Ip。
 
-输入上面的指令后会提示输入密码，也就是本节点上生成的密码。输入密码后得到提示，新链已生成，并生成创世文件4452999.json。
+输入上面的指令后会生成创世文件4452999.json。
+然后提示输入密码，也就是本节点上生成的密码。输入密码后就会发合约到墨客主网上初始链。
 ``````````````````````````````````
-Your new account is locked with a password. Please enter your password to init your blockchain:
-Password:
+INFO [04-09|11:00:34.040] Maximum peer count                       Full=50 Light=0 Total=50
+Genesis file has been created: 4452999.json
+Please Enter Password:
+>
 
-Congratulations! You have successfully created a new blockchain. Your blockchain id is 423009.
+sign 1
+
+wait for AppChainBase depolyed...(60 second)
+
+
+Your contract has depolyed
+
+Contract address is:   0x56433d39e397bAcD6c8351Ed5E3a6864147999Df
+Transaction hash is: 0x2066f9fbe7a666e48cd29bc08e0e0aa7db42d7d8f519a7e9853ff29fd4547b8a
+sign 1
+
+AppChainBase DistributeGasFee success，Transaction hash is:0x8aab0aaf0bc64c56bd8bc5b83f32b79489071168ef073f16e23551d62c75074c
+
+sign 1
+
+AppChainBase AddFund success，Transaction hash is:0x5a38a5d37e63e8759351329d871563bb29110a71be436270156254891103cdfa
+
 ``````````````````````````````````
 
-在其他的服务器上初始化节点，就不需要再次注册，把创世文件复制过去，用如下操作即可。
+这一步大概需要两分钟，如果地址中有足够墨客（500个以上），链就会创建成功，出现下面的日志。
+``````````````````````````````````
+INFO [04-09|11:01:53.686] Allocated cache and file handles         database=/root/testnode/data/storm/chaindata cache=16.00MiB handles=16
+INFO [04-09|11:01:53.692] Writing custom genesis block 
+INFO [04-09|11:01:53.692] Persisted trie from memory database      nodes=1 size=152.00B time=45.75?s gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [04-09|11:01:53.693] Successfully wrote genesis state         database=chaindata                           hash=108a5e…629aff
+INFO [04-09|11:01:53.693] Allocated cache and file handles         database=/root/testnode/data/storm/lightchaindata cache=16.00MiB handles=16
+INFO [04-09|11:01:53.698] Writing custom genesis block 
+INFO [04-09|11:01:53.698] Persisted trie from memory database      nodes=1 size=152.00B time=28.627?s gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [04-09|11:01:53.699] Successfully wrote genesis state         database=lightchaindata                           hash=108a5e…629aff
+``````````````````````````````````
+
+
+在其他的服务器上初始化节点，就不需要再次注册，只需要把创世文件复制过去，用如下操作即可。
 ``````````````````````````````````
 $ ./storm --datadir data init 4452999.json
 ``````````````````````````````````
