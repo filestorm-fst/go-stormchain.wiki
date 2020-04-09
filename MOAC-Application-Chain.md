@@ -85,12 +85,13 @@ $ echo 'password' > password.txt
 
 运行下面的指令
 ``````````````````````````````````
-$ ./storm --datadir data --vnodeaddr 192.168.0.20 --vnodeport 8545 \
+$ ./storm --datadir data \
           --networkid 4452999 \
           --blockSec 5 \
           --flushEpoch 720 \
           --validators "0x53e5c08cb895599e7cfa5da58a783a56e9f140db", "0x14723A09ACff6D2A60DcdF7aA4AFf308FDDC160C", "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB" \
           --totalSupply 1000 \
+          --nodeIp "192.168.0.20:8545"
           init 
 ``````````````````````````````````
 参数的介绍
@@ -99,6 +100,7 @@ $ ./storm --datadir data --vnodeaddr 192.168.0.20 --vnodeport 8545 \
 * flushEpoch - 隔多少个应用链区块需要刷新一次。刷新越多，主链对联盟链的背书越强。但是消耗的MOAC也越多。建议根据应用链上的应用需求来决定是每小时，每天，还是每月进行一次刷新。刷新一次需要0.01个MOAC。
 * validators - 创世验证人列表。MOAC联盟链是授权联盟链。所以要设定一组创世验证人的地址。（必须包括本节点地址。）
 * totalSupply - 原生币发行数量。
+* nodeIp - 墨客主网节点Ip。
 
 输入上面的指令后会提示输入密码，也就是本节点上生成的密码。输入密码后得到提示，新链已生成，并生成创世文件4452999.json。
 ``````````````````````````````````
@@ -184,13 +186,10 @@ $ ./storm attach data/storm.ipc
 
 启动节点
 ``````````````````````````````````
-$ ./storm --datadir data  --networkid 423009 --syncmode 'full' --port 30329 --fs --fsport 7325
+$ ./storm --datadir data  --networkid 423009 --syncmode 'full' --port 30329
 ``````````````````````````````````
 * networkid就是链ID
 * port是区块链节点运行端口。
-* fsport是filestorm存储端口。
-* 同步节点自带存储功能，如果打开fs，就相当于打开filestorm存储。
-* 第一次打开fs，启动需要等待2分钟，系统将自动安装filestorm存储模块。
 
 在另一个窗口上打开节点控制面板
 ``````````````````````````````````
