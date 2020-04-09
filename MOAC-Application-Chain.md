@@ -41,10 +41,7 @@ MOAC PBFT应用链通过定期将链上信息刷新到MOAC公链上，这是对�
 
 ### 应用链节点服务器
 
-下载运行程序 storm （选择正确的操作系统）
-
-* Linux: [storm-linux](https://github.com/filestorm-fst/go-stormchain/blob/master/storm-linux)
-* Mac Os: [storm-os](https://github.com/filestorm-fst/go-stormchain/blob/master/storm-os)
+下载运行程序 [storm](https://github.com/filestorm-fst/go-stormchain/releases) （选择正确的操作系统）
 
 将 storm 复制到需要安装的节点服务器上。在这个指南中，我们将使用三台装有 Ubuntu 操作系统的服务器。
 
@@ -95,7 +92,7 @@ $ ./storm --datadir data \
           init 
 ``````````````````````````````````
 参数的介绍
-* networkid - 链ID，可以是任何整数
+* networkid - 链ID，可以是任何整数，可选，如果没有提供的话系统会自动生成。
 * blockSec - 出块速度。也就是多少秒出一次块。MOAC联盟链采用PBFT共识，出块速度非常固定。缺省设置为7秒，但用户可以选择任何整数。
 * flushEpoch - 隔多少个应用链区块需要刷新一次。刷新越多，主链对联盟链的背书越强。但是消耗的MOAC也越多。建议根据应用链上的应用需求来决定是每小时，每天，还是每月进行一次刷新。刷新一次需要0.01个MOAC。
 * validators - 创世验证人列表。MOAC联盟链是授权联盟链。所以要设定一组创世验证人的地址。（必须包括本节点地址。）
