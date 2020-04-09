@@ -86,7 +86,7 @@ $ ./storm --datadir data \
           --networkid 4452999 \
           --blockSec 5 \
           --flushEpoch 720 \
-          --validators "0x53e5c08cb895599e7cfa5da58a783a56e9f140db", "0x14723A09ACff6D2A60DcdF7aA4AFf308FDDC160C", "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB" \
+          --initValidators "0x53e5c08cb895599e7cfa5da58a783a56e9f140db", "0x14723A09ACff6D2A60DcdF7aA4AFf308FDDC160C", "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB" \
           --totalSupply 1000 \
           --nodeIp "192.168.0.20:8545"
           init 
