@@ -88,7 +88,7 @@ $ ./storm --datadir data \
           --networkid 4452999 \
           --blockSec 5 \
           --flushEpoch 720 \
-          --initValidators "0x53e5c08cb895599e7cfa5da58a783a56e9f140db", "0x14723A09ACff6D2A60DcdF7aA4AFf308FDDC160C", "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB" \
+          --initValidators "0x53e5c08cb895599e7cfa5da58a783a56e9f140db,0x14723A09ACff6D2A60DcdF7aA4AFf308FDDC160C",0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB" \
           --totalSupply 1000 \
           --nodeIp "192.168.0.20:8545" \
           init 
@@ -98,7 +98,7 @@ $ ./storm --datadir data \
 * networkid - 链ID，整数类型。这个是可选值，可以自己提供，如果没有提供的话系统会自动生成。
 * blockSec - 出块速度。也就是多少秒出一次块。MOAC联盟链采用PBFT共识，出块速度非常固定。缺省设置为7秒，但用户可以选择任何整数。
 * flushEpoch - 隔多少个应用链区块需要刷新一次。刷新越多，主链对联盟链的背书越强。但是消耗的MOAC也越多。建议根据应用链上的应用需求来决定是每小时，每天，还是每月进行一次刷新。刷新一次需要0.05个MOAC 和大概 0.002 ～ 0.009个MOAC的燃料费。
-* initValidators - 创世验证人列表。MOAC联盟链是授权联盟链。所以要设定一组创世验证人的地址。（必须包括本节点地址。）
+* initValidators - 创世验证人列表。MOAC联盟链是授权联盟链。所以要设定一组创世验证人的地址。（必须包括本节点地址。）地址之间用逗号分割，不能有空格。
 * totalSupply - 原生币发行数量。
 * nodeIp - 墨客主网节点Ip。
 
